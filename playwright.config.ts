@@ -6,7 +6,7 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
- //import dotenv from 'dotenv';
+//import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
@@ -28,14 +28,14 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-     baseURL: 'https://automationpractice.techwithjatin.com/',
+    baseURL: 'https://automationpractice.techwithjatin.com/',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-  screenshot: 'only-on-failure',
-  // launchOptions: {
-  //   slowMo: 1000, // 1-second delay per action
-  // },
+    screenshot: 'on',
+    launchOptions: {
+      slowMo: 1000, // 1-second delay per action
+    },
   },
 
   /* Configure projects for major browsers */
@@ -55,6 +55,12 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
 
+    { name: 'setup', testMatch: /auth\.setup\.ts/ },
+    {
+      name: 'chromium',
+      use: { storageState: 'playwright/.auth/user.json' },
+      dependencies: ['setup'],
+    },
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
